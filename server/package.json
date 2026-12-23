@@ -1,0 +1,42 @@
+{
+  "name": "fastwireai-einvoice-backend",
+  "version": "1.0.0",
+  "description": "Backend API for FastwireAI E-Invoice System: multi-tenant invoicing, country-specific e-invoice generation, validation and submission (KSeF, XRechnung).",
+  "keywords": [
+    "einvoicing",
+    "ksef",
+    "xrechnung",
+    "peppol",
+    "invoicing",
+    "saas",
+    "express",
+    "mongodb"
+  ],
+  "license": "ISC",
+  "author": "hurayarcodes",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "bullmq": "^6.9.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "ioredis": "^6.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "morgan": "^1.12.1",
+    "nodemailer": "^11.1.0",
+    "pdfkit": "^0.21.0",
+    "stripe": "^23.4.0",
+    "xmlbuilder2": "^5.1.4",
+    "xmllint-wasm": "^5.3.0",
+    "zod": "^4.6.7"
+  }
+}
