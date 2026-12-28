@@ -1,11 +1,11 @@
 import mongoose from "mongoose";
 
 export async function connectDatabase() {
-  const uri = process.env.MONGO_URI;
-  if (!uri) throw new Error("MONGO_URI is missing in .env");
+  const uri = process.env.MONGODB_URI;
+  if (!uri) throw new Error("MONGODB_URI is missing in .env");
 
   mongoose.set("strictQuery", true);
-  mongoose.set("sanitizeFilter", true); // NoSQL injection protection
+  mongoose.set("sanitizeFilter", true); // Protection against NoSQL injection attacks
 
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
   console.log("MongoDB connected");
