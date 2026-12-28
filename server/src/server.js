@@ -2,6 +2,7 @@ import "dotenv/config"; // hamesha sab se pehli line
 import app from "./app.js";
 import { connectDatabase } from "./config/database.js";
 
+
 try {
   await connectDatabase();
   const port = process.env.PORT || 5000;
