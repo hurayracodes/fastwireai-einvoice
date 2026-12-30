@@ -18,7 +18,7 @@ export default function Deadlines() {
         {countries.map(([name, date, text]) => (
           <article key={name} className="rounded-3xl bg-white/70 p-6 shadow-lg shadow-slate-400/10">
             <h3 className="font-bold">{name}</h3>
-            <p className="mt-2 text-xl font-bold text-[#80683f]">{date}</p>
+            <p className="mt-2 text-xl font-bold text-[#ac074c]">{date}</p>
             <p className="mt-2 text-sm text-slate-600">{text}</p>
           </article>
         ))}
