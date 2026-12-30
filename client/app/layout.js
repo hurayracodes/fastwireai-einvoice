@@ -16,6 +16,9 @@ export const metadata = {
   title: "FastwireAI — AI-Powered Invoicing",
   description:
     "Create professional invoices in seconds with AI. FastwireAI makes invoicing simple for freelancers, consultants, and growing businesses.",
+    icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({ children }) {
