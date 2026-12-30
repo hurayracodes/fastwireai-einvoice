@@ -5,6 +5,7 @@ const clientRoot = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  allowedDevOrigins: ["192.168.100.5"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
