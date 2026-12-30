@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { apiGet, apiPost } from "../_lib/api";
-import styles from "../(auth)/auth.module.css";
+import { apiGet, apiPost } from "../lib/api";
+import Button from "../components/ui/Button";
+import Alert from "../components/ui/Alert";
 
 export default function Dashboard() {
   const router = useRouter();
@@ -26,17 +27,15 @@ export default function Dashboard() {
   }
 
   return (
-    <main className={styles.page}>
-      <div className={styles.shell} style={{ maxWidth: 440, gridTemplateColumns: "1fr" }}>
-        <section className={styles.card}>
-          <header className={styles.heading}>
-            <h1>{user ? `Hello, ${user.name}` : "Loading…"}</h1>
-            {user && <p>{user.email} · {user.plan} plan</p>}
-          </header>
-          {error && <p className={styles.error} role="alert">{error}</p>}
-          {user && <button className={styles.submit} onClick={logout}>Log out</button>}
-        </section>
-      </div>
+    <main className="grid min-h-dvh place-items-center bg-slate-100 p-4 text-slate-900 scheme-light">
+      <section className="w-full max-w-md space-y-4 rounded-3xl bg-white p-6 text-center shadow-lg">
+        <header>
+          <h1 className="text-2xl font-bold">{user ? `Hello, ${user.name}` : "Loading…"}</h1>
+          {user && <p className="text-sm text-slate-600">{user.email} · {user.plan} plan</p>}
+        </header>
+        <Alert>{error}</Alert>
+        {user && <Button onClick={logout}>Log out</Button>}
+      </section>
     </main>
   );
 }

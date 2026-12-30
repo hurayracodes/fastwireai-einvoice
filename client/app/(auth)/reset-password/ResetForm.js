@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { apiPost } from "../../_lib/api";
-import PasswordField from "../_components/PasswordField";
-import styles from "../auth.module.css";
+import { apiPost } from "../../lib/api";
+import PasswordField from "../../components/auth/PasswordField";
+import Button from "../../components/ui/Button";
+import Alert from "../../components/ui/Alert";
 
 export default function ResetForm() {
   const router = useRouter();
@@ -12,7 +13,6 @@ export default function ResetForm() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  // Read the token, then remove it from the address bar
   useEffect(() => {
     const found = new URLSearchParams(window.location.hash.slice(1)).get("token");
     if (found) {
@@ -24,10 +24,7 @@ export default function ResetForm() {
   async function handleSubmit(e) {
     e.preventDefault();
     const { password } = Object.fromEntries(new FormData(e.currentTarget));
-    if (!token.current) {
-      setError("Open the reset link from your email again.");
-      return;
-    }
+    if (!token.current) return setError("Open the reset link from your email again.");
     setError("");
     setBusy(true);
     try {
@@ -41,10 +38,10 @@ export default function ResetForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form className="grid gap-3.5" onSubmit={handleSubmit}>
       <PasswordField label="New password" autoComplete="new-password" showRules />
-      {error && <p className={styles.error} role="alert">{error}</p>}
-      <button className={styles.submit} disabled={busy}>{busy ? "Saving…" : "Update password"}</button>
+      <Alert>{error}</Alert>
+      <Button disabled={busy}>{busy ? "Saving…" : "Update password"}</Button>
     </form>
   );
 }

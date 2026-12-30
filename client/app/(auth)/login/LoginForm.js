@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { apiPost } from "../../_lib/api";
-import PasswordField from "../_components/PasswordField";
-import styles from "../auth.module.css";
+import { apiPost } from "../../lib/api";
+import PasswordField from "../../components/auth/PasswordField";
+import Input from "../../components/ui/Input";
+import Button from "../../components/ui/Button";
+import Alert from "../../components/ui/Alert";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -28,15 +30,14 @@ export default function LoginForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
-      <label className={styles.label}>
-        Email
-        <input className={styles.input} type="email" name="email" autoComplete="email" required />
-      </label>
+    <form className="grid gap-3.5" onSubmit={handleSubmit}>
+      <Input label="Email" type="email" name="email" autoComplete="email" required />
       <PasswordField autoComplete="current-password" />
-      <div className={styles.row}><Link href="/forgot-password">Forgot password?</Link></div>
-      {error && <p className={styles.error} role="alert">{error}</p>}
-      <button className={styles.submit} disabled={busy}>{busy ? "Logging in…" : "Log in"}</button>
+      <Link href="/forgot-password" className="justify-self-end text-sm font-semibold">
+        Forgot password?
+      </Link>
+      <Alert>{error}</Alert>
+      <Button disabled={busy}>{busy ? "Logging in…" : "Log in"}</Button>
     </form>
   );
 }

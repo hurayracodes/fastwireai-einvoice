@@ -7,7 +7,6 @@ async function request(path, options = {}) {
   } catch {
     throw new Error("Cannot reach the server. Please try again.");
   }
-
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const error = new Error(data.errors?.[0]?.message || data.message || "Something went wrong");
@@ -19,7 +18,6 @@ async function request(path, options = {}) {
 
 export const apiGet = (path) => request(path);
 
-// Har POST se pehle naya CSRF token. Token sirf memory mein rehta hai.
 export async function apiPost(path, body = {}) {
   const { csrfToken } = await request("/csrf-token");
   return request(path, {

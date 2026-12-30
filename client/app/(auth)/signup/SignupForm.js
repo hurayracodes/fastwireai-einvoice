@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { apiPost } from "../../_lib/api";
-import PasswordField from "../_components/PasswordField";
-import styles from "../auth.module.css";
+import { apiPost } from "../../lib/api";
+import PasswordField from "../../components/auth/PasswordField";
+import Input from "../../components/ui/Input";
+import Button from "../../components/ui/Button";
+import Alert from "../../components/ui/Alert";
 
 export default function SignupForm() {
   const router = useRouter();
@@ -27,22 +29,16 @@ export default function SignupForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
-      <label className={styles.label}>
-        Full name
-        <input className={styles.input} name="name" autoComplete="name" minLength={2} maxLength={60} required />
-      </label>
-      <label className={styles.label}>
-        Email
-        <input className={styles.input} type="email" name="email" autoComplete="email" required />
-      </label>
+    <form className="grid gap-3.5" onSubmit={handleSubmit}>
+      <Input label="Full name" name="name" autoComplete="name" minLength={2} maxLength={60} required />
+      <Input label="Email" type="email" name="email" autoComplete="email" required />
       <PasswordField autoComplete="new-password" showRules />
-      <label className={styles.terms}>
+      <label className="flex gap-2 text-xs text-slate-600">
         <input type="checkbox" required />
-        <span>I agree to the Terms and Privacy Policy.</span>
+        I agree to the Terms and Privacy Policy.
       </label>
-      {error && <p className={styles.error} role="alert">{error}</p>}
-      <button className={styles.submit} disabled={busy}>{busy ? "Creating account…" : "Create account"}</button>
+      <Alert>{error}</Alert>
+      <Button disabled={busy}>{busy ? "Creating account…" : "Create account"}</Button>
     </form>
   );
 }

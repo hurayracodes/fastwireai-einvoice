@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { apiPost } from "../../_lib/api";
-import styles from "../auth.module.css";
+import { apiPost } from "../../lib/api";
+import Input from "../../components/ui/Input";
+import Button from "../../components/ui/Button";
+import Alert from "../../components/ui/Alert";
 
 export default function ForgotForm() {
   const [error, setError] = useState("");
@@ -26,14 +28,11 @@ export default function ForgotForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
-      <label className={styles.label}>
-        Email
-        <input className={styles.input} type="email" name="email" autoComplete="email" required />
-      </label>
-      {error && <p className={styles.error} role="alert">{error}</p>}
-      {done && <p className={styles.success} role="status">{done}</p>}
-      <button className={styles.submit} disabled={busy}>{busy ? "Sending…" : "Send reset link"}</button>
+    <form className="grid gap-3.5" onSubmit={handleSubmit}>
+      <Input label="Email" type="email" name="email" autoComplete="email" required />
+      <Alert>{error}</Alert>
+      <Alert type="success">{done}</Alert>
+      <Button disabled={busy}>{busy ? "Sending…" : "Send reset link"}</Button>
     </form>
   );
 }
