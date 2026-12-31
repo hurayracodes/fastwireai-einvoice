@@ -4,8 +4,8 @@ import { FlowButton } from "../ui/flow-button";
 
 export default function Cta() {
   return (
-    <section className="my-16 overflow-hidden rounded-4xl px-5 py-14 text-center text-white sm:px-8">
-      <div className="mx-auto mt-8 max-w-[440px]">
+    <section className="my-16 overflow-hidden rounded-4xl px-5 py-14 text-center  text-white sm:px-8">
+      <div className="mx-auto mt-8 max-w-110">
         <GlyphMound
           phrase="Test your first invoices before you switch to production."
           highlightFrom={4}
