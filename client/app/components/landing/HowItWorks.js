@@ -1,6 +1,6 @@
+
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import SectionTitle from "./SectionTitle";
 
 const steps = [
@@ -11,49 +11,43 @@ const steps = [
 ];
 
 export default function HowItWorks() {
-  const cards = useRef([]);
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const onScroll = () => {
-      let current = 0;
-      cards.current.forEach((card, i) => {
-        if (card && card.getBoundingClientRect().top <= window.innerHeight * 0.5) current = i;
-      });
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <section id="how" className="scroll-mt-20 py-16">
-      <SectionTitle title="How" highlight="fastwireAI Works" text="Four steps from a sentence to a tracked invoice. Some steps are coming soon." />
-      <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
-        <ol className="sticky top-28 hidden h-fit gap-5 lg:grid">
-          {steps.map(([title], i) => (
-            <li key={title} className={`flex items-center gap-4 transition ${i === active ? "" : "opacity-40"}`}>
-              <span className="text-4xl font-bold text-[#ac074c]">0{i + 1}</span>
-              <span className="font-semibold">{title}</span>
-            </li>
-          ))}
-        </ol>
-        <div>
-          {steps.map(([title, text], i) => (
-            <article
-              key={title}
-              ref={(el) => { cards.current[i] = el; }}
-              style={{ top: `${96 + i * 18}px` }}
-              className="sticky mb-10 min-h-64 rounded-3xl border border-[#e2d8c3] bg-white p-7 shadow-xl shadow-slate-400/20 last:mb-0 sm:p-10"
+      <SectionTitle
+        title="How"
+        highlight="fastwireAI Works"
+        text="Four steps from a sentence to a tracked invoice. Some steps are coming soon."
+      />
+
+      <ol className="relative mt-8">
+        {steps.map(([title, text], i) => (
+          <li
+            key={title}
+            style={{
+              top: `${64 + i * 120}px`,
+              zIndex: i + 1,
+            }}
+            className="sticky grid h-[320px] grid-cols-1 content-start gap-4 overflow-hidden border-t border-slate-300 bg-[#d9effb]/65 backdrop-blur-sm rounded-3xl pt-8 md:grid-cols-2 md:gap-8 md:pt-10"
+          >
+            <span
+              aria-hidden="true"
+              className="text-8xl font-medium leading-none tracking-tight text-[#04052e] sm:text-9xl lg:text-[12rem]"
             >
-              <span className="text-3xl font-bold text-[#ac074c]">0{i + 1}</span>
-              <h3 className="mt-4 text-2xl font-bold">{title}</h3>
-              <p className="mt-3 text-slate-600">{text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+              0{i + 1}
+            </span>
+
+            <div>
+              <h3 className="text-2xl font-semibold text-[#ac074c] sm:text-4xl">
+                {title}
+              </h3>
+
+              <p className="mt-4 text-base leading-8 text-[#34386b] sm:text-lg">
+                {text}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
